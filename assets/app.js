@@ -18,22 +18,26 @@ if (sky) for (let k = 0; k < 46; k++) {
   sky.appendChild(s);
 }
 
-// El «sol»: el borde del horizonte brilla más donde está el ratón
-const hz = document.querySelector('.horizon'), hero = document.querySelector('.hero');
-if (hz && hero && !reduce) {
-  let tx = 50, cx = 50, tg = .55, cg = .55;
+// El «sol»: la luz recorre el borde del círculo siguiendo al ratón, con destello
+const hz = document.querySelector('.horizon'), hero = document.querySelector('.hero'), pl = document.querySelector('.planet');
+if (hz && hero && pl) {
+  const UP = -Math.PI / 2, LIM = 1.1;
+  let ta = UP, ca = UP, tg = .55, cg = .55;
   hero.addEventListener('pointermove', e => {
-    const r = hz.getBoundingClientRect();
-    tx = Math.max(15, Math.min(85, (e.clientX - r.left) / r.width * 100));
-    // más cerca del horizonte = más brillo
-    const d = Math.abs(e.clientY - (r.top + 150));
-    tg = .55 + .55 * Math.max(0, 1 - d / 520);
+    const r = pl.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    ta = Math.max(UP - LIM, Math.min(UP + LIM, Math.atan2(e.clientY - cy, e.clientX - cx)));
+    const d = Math.abs(Math.hypot(e.clientX - cx, e.clientY - cy) - r.width / 2);
+    tg = .6 + .8 * Math.max(0, 1 - d / 520);
   });
-  hero.addEventListener('pointerleave', () => { tx = 50; tg = .55 });
+  hero.addEventListener('pointerleave', () => { ta = UP; tg = .55 });
   (function loop() {
-    cx += (tx - cx) * .2; cg += (tg - cg) * .15;
-    hz.style.setProperty('--mx', cx.toFixed(2) + '%'); hz.style.setProperty('--glow', cg.toFixed(3));
-    requestAnimationFrame(loop);
+    ca += (ta - ca) * (reduce ? 1 : .1); cg += (tg - cg) * .12;
+    const R = pl.offsetWidth / 2, px = R + R * Math.cos(ca), py = R + R * Math.sin(ca);
+    const pr = pl.getBoundingClientRect(), hr = hz.getBoundingClientRect();
+    pl.style.setProperty('--px', px.toFixed(1) + 'px'); pl.style.setProperty('--py', py.toFixed(1) + 'px');
+    hz.style.setProperty('--ax', (pr.left - hr.left + px).toFixed(1) + 'px'); hz.style.setProperty('--ay', (pr.top - hr.top + py).toFixed(1) + 'px');
+    hz.style.setProperty('--rot', (ca + Math.PI / 2).toFixed(4) + 'rad'); hz.style.setProperty('--glow', cg.toFixed(3));
+    if (!reduce) requestAnimationFrame(loop);
   })();
 }
 
@@ -217,3 +221,36 @@ document.getElementById('dcopy')?.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
   b.textContent = '✓ Copiado'; setTimeout(() => b.textContent = '📋 Copiar texto', 2000);
 });
+
+// Constelación: herramientas enlazadas a su línea de negocio, con pulsos de luz hacia el horizonte
+if (document.querySelector('.constel')) {
+const hero=document.querySelector('.hero'),cv=document.querySelector('.constel'),cx=cv.getContext('2d'),hz=document.querySelector('.horizon'),lay=document.querySelector('.stars-l');
+const red=reduce;
+const L={m:'/marketing/',i:'/inteligencia-artificial/',a:'/automatizacion/'};
+const N=[['WhatsApp','i',.07,.20],['Instagram','m',.20,.07],['Tu web','m',.06,.52],['Google','m',.21,.38],['Calendario','i',.19,.62],
+         ['Odoo','a',.93,.18],['Holded','a',.83,.34],['Excel','a',.94,.50],['Gmail','a',.78,.07],['Facturas','a',.81,.60],['CRM','a',.95,.70]];
+const NOMBRES={m:'Más clientes',i:'Atención con IA',a:'Automatización'};
+let W,H,dpr,hub,mx=-999,my=-999,P=[],nodes=[],hubPulse=0;
+const els=N.map(([t,l])=>{const a=document.createElement('a');a.className='star-n';a.href=L[l];a.dataset.l=l;
+  a.innerHTML='<i></i><span></span><em></em>';a.querySelector('span').textContent=t;lay.appendChild(a);return a});
+const pintaNombres=()=>els.forEach(a=>{const n='→ '+NOMBRES[a.dataset.l];a.querySelector('em').textContent=n;a.setAttribute('aria-label',a.querySelector('span').textContent+': ver '+NOMBRES[a.dataset.l])});pintaNombres();
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const r=hz.getBoundingClientRect(),h=hero.getBoundingClientRect();hub={x:W/2,y:r.top-h.top+150};
+  const mob=W<700,ymax=Math.min(H,hub.y+40)*.95;
+  nodes=N.map(([t,l,x,y],k)=>({x:x*W,y:30+(y/.72)*(ymax-60)*(mob?.55:1)+(mob?ymax*.38:0),g:0,el:els[k],hide:mob&&k%2}));
+  nodes.forEach(n=>{n.el.style.left=n.x+'px';n.el.style.top=n.y+'px';n.el.classList.toggle('r',n.x>W/2);n.el.style.display=n.hide?'none':''});nodes=nodes.filter(n=>!n.hide)}
+function curve(a,t){const c={x:(a.x+hub.x)/2,y:Math.min(a.y,hub.y)-40},u=1-t;return{x:u*u*a.x+2*u*t*c.x+t*t*hub.x,y:u*u*a.y+2*u*t*c.y+t*t*hub.y,c}}
+function spawn(){const a=nodes[Math.random()*nodes.length|0];P.push({a,t:0,v:.004+Math.random()*.004,back:Math.random()<.35})}
+function draw(){cx.clearRect(0,0,W,H);
+  nodes.forEach(a=>{const hov=a.el.matches(':hover,:focus-visible');const d=Math.hypot(mx-a.x,my-a.y);a.g+=(((d<170||hov)?1:0)-a.g)*.1;
+    const c=curve(a,0).c;cx.beginPath();cx.moveTo(a.x,a.y);cx.quadraticCurveTo(c.x,c.y,hub.x,hub.y);
+    cx.strokeStyle=`rgba(45,212,191,${(W<700?.05:.09)+a.g*.35})`;cx.lineWidth=1+a.g;cx.stroke();
+    nodes.forEach(b=>{if(b.x>a.x&&Math.hypot(a.x-b.x,a.y-b.y)<W*.16){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.strokeStyle='rgba(255,255,255,.05)';cx.lineWidth=1;cx.stroke()}})});
+  P.forEach(p=>{p.t+=p.v;for(let k=0;k<6;k++){const tt=p.t-k*.012,r=curve(p.a,p.back?1-tt:tt);cx.beginPath();cx.arc(r.x,r.y,2.2-k*.3,0,7);cx.fillStyle=`rgba(94,234,212,${.9-k*.15})`;cx.fill()}
+    if(p.t>=1&&!p.back)hubPulse=1});P=P.filter(p=>p.t<1);
+  hubPulse*=.93;cx.beginPath();cx.arc(hub.x,hub.y,4+hubPulse*10,0,7);cx.fillStyle=`rgba(94,234,212,${.25+hubPulse*.5})`;cx.fill();
+  if(!red){if(Math.random()<.06)spawn();requestAnimationFrame(draw)}}
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+hero.addEventListener('pointerleave',()=>{mx=my=-999});
+new ResizeObserver(size).observe(hero);size();setTimeout(()=>{size();draw()},1800);
+}
