@@ -33,7 +33,7 @@
   box.innerHTML = `<div class="dh"><div><b>Asistente de Delegaia</b><small>Responde al momento</small></div><button type="button" aria-label="Cerrar">×</button></div>
 <div class="msgs" aria-live="polite"></div>
 <div class="sug"></div>
-<p class="legal">Puede equivocarse: los precios y plazos definitivos te los damos por escrito. No guardamos la conversación; no compartas datos personales. <a href="/legal.html">Privacidad</a></p>
+<p class="legal">Los precios y plazos definitivos te los damos por escrito. No guardamos la conversación; no compartas datos personales. <a href="/legal.html">Privacidad</a></p>
 <form class="df"><textarea rows="1" maxlength="600" placeholder="Escribe tu pregunta…" aria-label="Tu mensaje"></textarea><button type="submit">Enviar</button></form>`;
   document.body.append(btn, box);
 
