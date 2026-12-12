@@ -229,7 +229,7 @@ const red=reduce;
 const L={m:'/marketing/',i:'/inteligencia-artificial/',a:'/automatizacion/'};
 const N=[['WhatsApp','i',.07,.20],['Instagram','m',.20,.07],['Tu web','m',.06,.52],['Google','m',.21,.38],['Calendario','i',.19,.62],
          ['Odoo','a',.93,.18],['Holded','a',.83,.34],['Excel','a',.94,.50],['Gmail','a',.78,.07],['Facturas','a',.81,.60],['CRM','a',.95,.70]];
-const NOMBRES={m:'Más clientes',i:'Atención con IA',a:'Automatización'};
+const NOMBRES={m:'Conseguir clientes',i:'Atender con IA',a:'Ahorrar tiempo'};
 let W,H,dpr,hub,mx=-999,my=-999,P=[],nodes=[],hubPulse=0;
 const els=N.map(([t,l])=>{const a=document.createElement('a');a.className='star-n';a.href=L[l];a.dataset.l=l;
   a.innerHTML='<i></i><span></span><em></em>';a.querySelector('span').textContent=t;lay.appendChild(a);return a});
