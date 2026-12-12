@@ -1,4 +1,4 @@
-// Asistente de demostración de Delegaia. Por decisión de Alejandro (12-dic) la interfaz no dice «IA»; si el usuario lo pregunta, el asistente responde con la verdad (prompt en el worker). Sin cookies ni almacenamiento: la conversación vive solo en esta pestaña.
+// Asistente de demostración de Delegaia. Sin cookies ni almacenamiento: la conversación vive solo en esta pestaña.
 (() => {
   const API = 'https://delegaia-polibarber.delegaia-bots.workers.dev/web/chat';
   const css = `
