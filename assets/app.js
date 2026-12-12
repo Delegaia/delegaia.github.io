@@ -217,3 +217,11 @@ document.getElementById('dcopy')?.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
   b.textContent = '✓ Copiado'; setTimeout(() => b.textContent = '📋 Copiar texto', 2000);
 });
+
+// Cualquier elemento con data-chat abre el asistente de IA (assets/chat.js); si trae texto, lo envía
+document.querySelectorAll('[data-chat]').forEach(el => el.addEventListener('click', () => {
+  const abrir = document.querySelector('.dchat-btn'); if (!abrir) return;
+  abrir.click();
+  const t = el.dataset.chat, box = document.querySelector('.dchat');
+  if (t && box) { box.querySelector('textarea').value = t; box.querySelector('form').requestSubmit(); }
+}));
