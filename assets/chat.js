@@ -1,4 +1,4 @@
-// Asistente de demostración de Delegaia (IA). Sin cookies ni almacenamiento: la conversación vive solo en esta pestaña.
+// Asistente de demostración de Delegaia. Por decisión de Alejandro (12-dic) la interfaz no dice «IA»; si el usuario lo pregunta, el asistente responde con la verdad (prompt en el worker). Sin cookies ni almacenamiento: la conversación vive solo en esta pestaña.
 (() => {
   const API = 'https://delegaia-polibarber.delegaia-bots.workers.dev/web/chat';
   const css = `
@@ -27,13 +27,13 @@
 
   const btn = document.createElement('button');
   btn.className = 'dchat-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Abrir el asistente de Delegaia');
-  btn.innerHTML = '<i></i>Pregunta a nuestra IA';
+  btn.innerHTML = '<i></i>Pregunta a nuestro asistente';
   const box = document.createElement('div');
   box.className = 'dchat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Asistente de Delegaia');
-  box.innerHTML = `<div class="dh"><div><b>Asistente de Delegaia</b><small>Inteligencia artificial · responde al momento</small></div><button type="button" aria-label="Cerrar">×</button></div>
+  box.innerHTML = `<div class="dh"><div><b>Asistente de Delegaia</b><small>Responde al momento</small></div><button type="button" aria-label="Cerrar">×</button></div>
 <div class="msgs" aria-live="polite"></div>
 <div class="sug"></div>
-<p class="legal">Hablas con una IA. Puede equivocarse: los precios y plazos definitivos te los damos por escrito. No guardamos la conversación; no compartas datos personales. <a href="/legal.html">Privacidad</a></p>
+<p class="legal">Puede equivocarse: los precios y plazos definitivos te los damos por escrito. No guardamos la conversación; no compartas datos personales. <a href="/legal.html">Privacidad</a></p>
 <form class="df"><textarea rows="1" maxlength="600" placeholder="Escribe tu pregunta…" aria-label="Tu mensaje"></textarea><button type="submit">Enviar</button></form>`;
   document.body.append(btn, box);
 
@@ -41,7 +41,7 @@
         ta = box.querySelector('textarea'), send = form.querySelector('button');
   const historial = [];
   const pinta = (txt, cls) => { const d = document.createElement('div'); d.className = 'm ' + cls; d.textContent = txt; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; };
-  pinta('¡Hola! Soy el asistente de Delegaia, una IA. Cuéntame a qué se dedica tu empresa y te digo cómo podríamos ayudarte a conseguir más clientes o ahorrar tiempo.', 'a');
+  pinta('¡Hola! Soy el asistente de Delegaia. Cuéntame a qué se dedica tu empresa y te digo cómo podríamos ayudarte a conseguir más clientes o ahorrar tiempo.', 'a');
   ['¿Qué hacéis exactamente?', 'Tengo un restaurante', '¿Cuánto cuesta una web?', '¿Gestionáis redes sociales?'].forEach(t => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
     b.addEventListener('click', () => { ta.value = t; form.requestSubmit(); }); sug.appendChild(b);
