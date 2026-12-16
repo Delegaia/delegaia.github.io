@@ -5,7 +5,7 @@
 /* Fondo: manchas de color que se mueven (caos) → cuadrícula limpia con luz turquesa (orden) */
 .caos-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden }
 .caos-bg .mess { position: absolute; inset: 0; opacity: calc(1 - var(--p)) }
-.caos-bg .mess i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(70px); opacity: .22; animation: blob 14s ease-in-out infinite alternate }
+.caos-bg .mess i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(70px); opacity: .16; animation: blob 14s ease-in-out infinite alternate }
 .caos-bg .mess i:nth-child(1) { left: -8%; top: 8%; background: #f87171 }
 .caos-bg .mess i:nth-child(2) { right: -10%; top: 30%; background: #fbbf24; animation-duration: 17s; animation-delay: -6s }
 .caos-bg .mess i:nth-child(3) { left: 30%; bottom: -25%; background: #a78bfa; animation-duration: 20s; animation-delay: -3s }
