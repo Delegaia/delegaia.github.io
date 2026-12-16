@@ -1,8 +1,22 @@
 /* ===== «Del caos al orden»: sustituye al panel de la portada =====
    Al bajar, las tareas sueltas (correos, WhatsApps, pósits, Excel…) dejan de flotar
    y se colocan en tres columnas, ya resueltas. El JS (caos.js) pone --p, --o y las posiciones. */
-.caos { position: relative; height: 260vh; padding: 0 }
-.caos-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: 92px 0 26px; overflow: hidden }
+.caos { --p: 0; position: relative; height: 260vh; padding: 0 }
+/* Fondo: manchas de color que se mueven (caos) → cuadrícula limpia con luz turquesa (orden) */
+.caos-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden }
+.caos-bg .mess { position: absolute; inset: 0; opacity: calc(1 - var(--p)) }
+.caos-bg .mess i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(70px); opacity: .22; animation: blob 14s ease-in-out infinite alternate }
+.caos-bg .mess i:nth-child(1) { left: -8%; top: 8%; background: #f87171 }
+.caos-bg .mess i:nth-child(2) { right: -10%; top: 30%; background: #fbbf24; animation-duration: 17s; animation-delay: -6s }
+.caos-bg .mess i:nth-child(3) { left: 30%; bottom: -25%; background: #a78bfa; animation-duration: 20s; animation-delay: -3s }
+@keyframes blob { 0% { transform: translate(0, 0) scale(1) } 50% { transform: translate(6vw, -5vh) scale(1.15) } 100% { transform: translate(-5vw, 6vh) scale(.9) } }
+.caos-bg .grid { position: absolute; inset: 0; opacity: calc(.12 + var(--p) * .88);
+  background-image: linear-gradient(rgba(var(--acc-a), .14) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--acc-a), .14) 1px, transparent 1px);
+  background-size: 44px 44px; background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 55%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 60% 55% at 50% 55%, #000 20%, transparent 75%) }
+.caos-bg .halo { position: absolute; left: 50%; top: 55%; width: 70vmax; height: 40vmax; transform: translate(-50%, -50%) scale(calc(.6 + var(--p) * .4));
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--acc-a), .22), transparent); opacity: var(--p); filter: blur(30px) }
+.caos-sticky { isolation: isolate; position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: 92px 0 26px; overflow: hidden }
 .caos-head { text-align: center; display: grid; flex: none; width: 100% }
 .caos-head p { grid-area: 1 / 1; transition: opacity .5s var(--ease), transform .5s var(--ease) }
 .caos-head .k { display: block; color: var(--acc); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase }
@@ -12,7 +26,7 @@
 .caos.done .caos-head .h1 { opacity: 0; transform: translateY(-10px) }
 .caos.done .caos-head .h2 { opacity: 1; transform: none }
 
-.caos-stage { --p: 0; position: relative; flex: 1; width: 100%; max-width: 1080px; margin: 0 auto }
+.caos-stage { position: relative; flex: 1; width: 100%; max-width: 1080px; margin: 0 auto }
 .caos-stage::before, .caos-stage::after { content: ""; position: absolute; inset: 6% 8%; border-radius: 50%; pointer-events: none; filter: blur(60px) }
 .caos-stage::before { background: radial-gradient(closest-side, rgba(248, 113, 113, .16), transparent); opacity: calc(1 - var(--p)) }
 .caos-stage::after { background: radial-gradient(closest-side, rgba(var(--acc-a), .16), transparent); opacity: var(--p) }

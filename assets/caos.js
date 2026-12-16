@@ -62,7 +62,7 @@
     });
   }
 
-  let p = still ? 1 : 0, t = 0, visible = true, raf = 0;
+  let p = still ? 1 : 0, tp = p, t = 0, last = 0, visible = true, raf = 0;
   function progress() {
     if (still) return 1;
     const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
@@ -71,7 +71,7 @@
 
   function draw() {
     const P = clamp((p - .08) / .7);               // 0-8 %: caos quieto · 8-78 %: se ordena · resto: ordenado
-    stage.style.setProperty('--p', P.toFixed(3));
+    sec.style.setProperty('--p', P.toFixed(3));
     sec.classList.toggle('done', P > .78);
     for (const L of layout) {
       const e = ease(clamp((P - L.d) / .55)), k = 1 - e;
@@ -94,10 +94,15 @@
     });
   }
 
-  function loop(now) { t = now; draw(); if (visible && !still) raf = requestAnimationFrame(loop); else raf = 0; }
-  function onScroll() { p = progress(); if (!raf) draw(); }
+  // Suavizado: el dibujo persigue al scroll con inercia, así no va a saltos con la rueda del ratón
+  function loop(now) {
+    const dt = Math.min(64, now - (last || now)); last = now; t = now;
+    p += (tp - p) * (1 - Math.pow(1 - .075, dt / 16.7)); if (Math.abs(tp - p) < .0004) p = tp;
+    draw(); if (visible && !still) raf = requestAnimationFrame(loop); else { raf = 0; last = 0; }
+  }
+  function onScroll() { tp = progress(); if (!raf) { p = tp; draw(); } }
 
-  measure(); draw();
+  measure(); tp = p = progress(); draw();
   if (!still) {
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(sec);
     addEventListener('scroll', onScroll, { passive: true });

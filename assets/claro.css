@@ -1,0 +1,52 @@
+/* ===== Tema claro (prueba) =====
+   Se activa con la clase .claro en <html>. Cambia las variables del tema y corrige
+   los pocos colores que style.css tiene escritos a mano para fondo oscuro. */
+html.claro {
+  --bg: #f5f7fa; --bg2: #eef2f6; --card: #ffffff; --card2: #f6f8fb;
+  --line: rgba(15,23,42,.08); --line2: rgba(15,23,42,.14);
+  --fg: #0f172a; --mute: #475569; --dim: #64748b;
+  --acc: #0d9488; --acc-hi: #14b8a6; --acc-ink: #ffffff;
+  --acc-a: 20, 184, 166;
+  color-scheme: light;
+}
+html.claro body { background: var(--bg) }
+.claro .tx .soft { color: #64748b }
+.claro .btn-p { background: #0f766e; color: #fff } .claro .btn-p:hover { background: #0d9488 }
+.claro .btn-s { background: #fff; border-color: var(--line2) }
+.claro .btn-s:hover { border-color: rgba(15,23,42,.3); background: #fff }
+.claro nav.scrolled { background: rgba(245,247,250,.8) }
+.claro .links a:not(.btn):hover { background: rgba(15,23,42,.05) }
+.claro .hero::before { background: repeating-linear-gradient(90deg, rgba(15,23,42,.05) 0 1px, transparent 1px 64px) }
+.claro .stars i { background: #0d9488 }
+.claro .planet { background: radial-gradient(circle at 50% 0%, #e3f7f3 0%, #f2f8f8 22%, var(--bg) 40%) }
+.claro .marquee span { color: #64748b }
+.claro .ico, .claro .tabs, .claro .tasks div, .claro .flowx > div,
+.claro .dform input:not([type=checkbox]), .claro .dform select, .claro .dform textarea, .claro .dfail textarea { background: #fff }
+.claro .chat .u { background: rgba(15,23,42,.06) }
+.claro .chart i { background: rgba(15,23,42,.08) }
+.claro .plan.feat { background: linear-gradient(180deg, #e8f7f4, var(--card) 55%) }
+.claro .star-n i { background: #fff }
+.claro .star-n:hover, .claro .star-n:focus-visible { background: rgba(255,255,255,.9) }
+.claro .intro-veil i { background: rgba(15,23,42,.1) }
+.claro .wa-chat { border-color: var(--line2); box-shadow: 0 20px 50px -20px rgba(15,23,42,.3) }
+@media (max-width: 860px) { .claro .links { background: rgba(255,255,255,.98) } }
+/* Tarjetas y sombras: en claro, sombras suaves en vez de negras */
+.claro .card, .claro .plan, .claro .box { box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 30px -18px rgba(15,23,42,.18) }
+
+/* Sección «del caos al orden» */
+.claro .ci { box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 16px 34px -16px rgba(15,23,42,.28) }
+.claro .ci .a span { color: #334155 }
+.claro .ci .ic { background: color-mix(in srgb, var(--c) 14%, #fff) }
+.claro .ci.k-wa { --c: #16a34a } .claro .ci.k-mail { --c: #2563eb } .claro .ci.k-call { --c: #dc2626 } .claro .ci.k-note { --c: #d97706 }
+.claro .ci.k-xls { --c: #15803d } .claro .ci.k-pdf { --c: #e11d48 } .claro .ci.k-cal { --c: #7c3aed } .claro .ci.k-inbox { --c: #ea580c }
+.claro .ci.k-note { background: color-mix(in srgb, #fde68a calc((1 - var(--o)) * 45%), #fff) }
+.claro .ci .ic::after { background: color-mix(in srgb, var(--acc) 14%, #fff) }
+.claro .cn { color: #b91c1c; background: #fee2e2; border-color: #fecaca }
+.claro .cn.y { color: #92400e; background: #fef3c7; border-color: #fde68a }
+.claro .caos-head .h1 .k { color: #dc5a3c }
+
+/* Botón para comparar claro / oscuro (solo en la página de prueba) */
+.tema-sw { position: fixed; left: 16px; bottom: 18px; z-index: 60; display: flex; gap: 2px; padding: 3px; border-radius: 99px;
+  background: var(--card); border: 1px solid var(--line2); box-shadow: 0 8px 24px -10px rgba(0,0,0,.35); font: 600 12px Inter, system-ui, sans-serif }
+.tema-sw button { font: inherit; border: 0; background: none; color: var(--mute); padding: 7px 12px; border-radius: 99px; cursor: pointer }
+.tema-sw button[aria-pressed="true"] { background: var(--acc); color: var(--acc-ink) }
