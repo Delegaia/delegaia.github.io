@@ -2,12 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.web3forms.com; form-action 'self' https://api.web3forms.com mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aviso legal y privacidad · Delegaia</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/assets/img/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v=20261216">
 </head>
 <body>
@@ -43,7 +46,7 @@
     No guardamos las conversaciones: desaparecen al cerrar la pestaña. Solo contamos cuántos mensajes llegan, de forma temporal, para evitar abusos. Te pedimos que no escribas datos personales en el chat;
     para avanzar con tu caso, usa el formulario de diagnóstico.</p>
 
-  <h2>4. Cookies</h2>
+  <h2 id="cookies">4. Cookies</h2>
   <p>Este sitio web <b>no utiliza cookies</b> propias ni de terceros, ni herramientas de analítica o publicidad. Las fuentes tipográficas se alojan en el propio servidor.</p>
 
   <h2>5. Alojamiento</h2>
@@ -51,5 +54,6 @@
 
   <p style="margin-top:40px"><a href="/">← Volver a la web</a></p>
 </main>
+<script src="/assets/consent.js?v=20261219" defer></script>
 </body>
 </html>
