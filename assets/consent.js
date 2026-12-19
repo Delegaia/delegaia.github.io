@@ -4,7 +4,7 @@
      desde cualquier enlace con data-cookies (pie de página y aviso legal).
    - La elección se guarda 6 meses en localStorage (no es una cookie de seguimiento). */
 (function () {
-  var GA_ID = ''; // ← Pegar aquí el ID de medición de Google Analytics (formato G-XXXXXXXXXX)
+  var GA_ID = 'G-BN9B5QE6M1'; // ← Pegar aquí el ID de medición de Google Analytics (formato G-XXXXXXXXXX)
   var KEY = 'dg-consent', MAX_AGE = 1000 * 60 * 60 * 24 * 182;
   if (!/^G-[A-Z0-9]+$/.test(GA_ID)) return;
 
